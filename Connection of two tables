@@ -1,0 +1,40 @@
+CREATE DATABASE IF NOT EXISTS practise;
+USE practise;
+
+CREATE TABLE IF NOT EXISTS table_1 (
+    id INT PRIMARY KEY NOT NULL,
+    subject VARCHAR(50)
+) ENGINE=InnoDB;
+
+INSERT INTO table_1 VALUES (101, 'chemistry');
+INSERT INTO table_1 VALUES (102, 'physics');
+INSERT INTO table_1 VALUES (103, 'economics');
+INSERT INTO table_1 VALUES (104, 'economics');
+INSERT INTO table_1 VALUES (105, 'maths');
+INSERT INTO table_1 VALUES (106, 'chemistry');
+
+CREATE TABLE IF NOT EXISTS table_2 (
+    id INT PRIMARY KEY NOT NULL,
+    name VARCHAR(100),
+    age INT NOT NULL
+) ENGINE=InnoDB;
+
+INSERT INTO table_2 VALUES (101, 'aheri', 15);
+INSERT INTO table_2 VALUES (102, 'soham', 18);
+INSERT INTO table_2 VALUES (103, 'rohan', 26);
+INSERT INTO table_2 VALUES (104, 'prodipta', 18);
+INSERT INTO table_2 VALUES (105, 'tushar', 24);
+INSERT INTO table_2 VALUES (106, 'sijit', 32);
+
+CREATE TABLE IF NOT EXISTS table_3 (
+    id INT PRIMARY KEY NOT NULL,
+    name VARCHAR(100),
+    subj_id INT,
+    CONSTRAINT fk_table3_subj_id
+        FOREIGN KEY (subj_id) REFERENCES table_1(id)
+) ENGINE=InnoDB;
+
+SELECT * FROM table_1;
+SELECT * FROM table_2;
+SELECT * FROM table_3;
+SHOW TABLES;
